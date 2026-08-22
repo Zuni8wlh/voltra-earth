@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltra — Clean Energy For A Better Earth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4FAFF;
+    --sky1: #EAF6FF;
+    --sky2: #D8EEFF;
+    --sky3: #C3E6FF;
+    --blue: #2E8BFF;
+    --blue-deep: #0B63C7;
+    --blue-ink: #0B2D4E;
+    --cyan: #35C2F0;
+    --white: #FFFFFF;
+    --slate: #587291;
+    --slate-soft: #7E97B3;
+    --line: rgba(11,99,199,0.14);
+    --card-tint: #EEF7FF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--blue-ink);
+    font-family:'Manrope', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* ---------- Photo placeholder ---------- */
+  .photo-slot{
+    position:relative;
+    background:
+      repeating-linear-gradient(135deg, rgba(11,99,199,0.05) 0 12px, rgba(11,99,199,0.09) 12px 24px),
+      linear-gradient(160deg, #EAF6FF, #DBEEFF);
+    border:1.5px dashed rgba(11,99,199,0.3);
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:var(--slate);
+    text-align:center;
+  }
+  .photo-slot .ph-inner{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px; }
+  .photo-slot svg{ opacity:0.6; }
+  .photo-slot .ph-photo{ width:100%; height:100%; object-fit:cover; display:block; }
+  .photo-slot .ph-label{ font-size:12.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--blue-deep); opacity:0.9; }
+  .photo-slot .ph-dim{ font-size:11px; color:var(--slate-soft); opacity:0.9; }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:absolute; top:0; left:0; right:0; z-index:50;
+    padding:28px 0;
+  }
+  .nav-row{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; align-items:center; gap:10px; font-size:21px; font-weight:600; letter-spacing:0.01em; color:var(--blue-ink); }
+  .logo .bolt{
+    width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--cyan), var(--blue) 60%, var(--blue-deep) 100%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 18px rgba(46,139,255,0.4);
+  }
+  .navlinks{
+    display:flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,0.75);
+    border:1px solid rgba(11,99,199,0.12);
+    padding:8px 8px; border-radius:40px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 8px 24px rgba(11,99,199,0.08);
+  }
+  .navlinks a{ padding:9px 18px; font-size:14.5px; font-weight:600; color:var(--blue-ink); border-radius:30px; transition:.25s; opacity:0.8; }
+  .navlinks a:hover{ background:rgba(46,139,255,0.1); opacity:1; }
+  .btn-signup{
+    background:linear-gradient(135deg, var(--cyan), var(--blue));
+    color:#fff; font-weight:700; font-size:14.5px;
+    padding:12px 26px; border-radius:30px;
+    box-shadow:0 10px 24px rgba(46,139,255,0.35);
+  }
+  @media (max-width:900px){ .navlinks{ display:none; } }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:560px;
+    background-image: linear-gradient(180deg, rgba(4,14,26,0.55) 0%, rgba(4,14,26,0.4) 45%, rgba(4,14,26,0.72) 100%), url('images/1.jpg');
+    background-size:cover;
+    background-position:center;
+    padding-top:130px;
+    padding-bottom:90px;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    justify-content:center;
+  }
+  .hero-grid{ position:relative; z-index:3; width:100%; }
+  .hero-grid-bg{ position:absolute; inset:0; opacity:0.35; pointer-events:none; }
+  .hero-content{ position:relative; z-index:3; max-width:720px; margin:0 auto; text-align:center; }
+  .hero h1{ font-size:58px; line-height:1.1; color:#fff; margin-bottom:22px; }
+  .hero h1 em{ font-style:normal; color:#8FD8FF; }
+  .divider-flow{ width:150px; height:16px; margin:26px auto; }
+  .hero p.sub{ color:rgba(255,255,255,0.82); font-size:15.5px; line-height:1.7; max-width:480px; margin:0 auto 28px; }
+  .hero-cta{ display:flex; align-items:center; justify-content:center; gap:22px; flex-wrap:wrap; margin-bottom:14px; }
+  .btn-outline{
+    display:flex; align-items:center; gap:9px;
+    border:1.5px solid rgba(255,255,255,0.55); color:#fff;
+    padding:9px 18px 9px 9px; border-radius:40px; font-size:13px; font-weight:600;
+    transition:.25s; background:rgba(255,255,255,0.08);
+  }
+  .btn-outline:hover{ border-color:#8FD8FF; background:rgba(255,255,255,0.16); }
+  .play-circle{
+    width:26px;height:26px;border-radius:50%;
+    background:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .call-block{ display:flex; align-items:center; gap:14px; }
+  .call-icon{
+    width:48px;height:48px;border-radius:50%;
+    background:linear-gradient(135deg, var(--cyan), var(--blue));
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 22px rgba(46,139,255,0.55);
+  }
+  .call-block .label{ font-size:11.5px; color:rgba(255,255,255,0.75); text-align:left; }
+  .call-block .num{ font-size:15.5px; font-weight:700; color:#fff; text-align:left; }
+
+  /* floating nodes */
+  .node{ position:absolute; width:8px; height:8px; border-radius:50%; background:var(--blue); box-shadow:0 0 12px 3px rgba(46,139,255,0.5); animation:pulse 2.6s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ opacity:0.25; transform:scale(0.8);} 50%{ opacity:1; transform:scale(1.3);} }
+
+  .hero-visual{ display:none; }
+  @media (max-width:900px){
+    .hero h1{ font-size:40px; }
+  }
+
+  /* ---------- Trust panel ---------- */
+  .trust-panel{
+    position:relative; z-index:4;
+    margin:0 auto; max-width:1180px;
+    background:linear-gradient(120deg, #FFFFFF 0%, #F2F9FF 60%, #E9F5FF 100%);
+    border-radius:26px;
+    padding:30px 44px;
+    display:grid; grid-template-columns:1fr 1.1fr; gap:40px;
+    align-items:center;
+    box-shadow:0 30px 70px -25px rgba(11,99,199,0.35);
+    border:1px solid rgba(11,99,199,0.1);
+  }
+  .trust-left{ display:flex; flex-direction:column; gap:22px; }
+  .stars{ display:flex; align-items:center; gap:8px; }
+  .stars .pill{ background:var(--card-tint); padding:6px 12px; border-radius:20px; font-size:12.5px; font-weight:700; color:var(--blue-deep); }
+  .trust-left p{ color:var(--slate); font-size:14.5px; line-height:1.75; max-width:380px; }
+  .client{ display:flex; align-items:center; gap:14px; margin-top:auto; }
+  .client .avatar{
+    width:52px;height:52px;border-radius:50%; flex-shrink:0;
+    border:2px solid var(--blue);
+  }
+  .client .name{ font-weight:700; font-size:15px; color:var(--blue-ink); }
+  .client .role{ font-size:12.5px; color:var(--slate-soft); }
+
+  .trust-right{ position:relative; display:flex; flex-direction:column; align-items:center; padding-top:6px; }
+  .globe-pop{
+    position:relative; top:-125px; margin-bottom:-95px;
+    width:250px; max-width:60vw; z-index:20;
+    filter:drop-shadow(0 30px 40px rgba(11,99,199,0.28));
+    animation:floatGlobe 6s ease-in-out infinite;
+  }
+  @keyframes floatGlobe{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+  .badge-row{
+    display:flex; flex-wrap:wrap; gap:10px; justify-content:center;
+    position:relative; z-index:5; margin-top:6px;
+  }
+  .badge-float{
+    background:rgba(255,255,255,0.95);
+    border:1px solid rgba(11,99,199,0.15);
+    padding:8px 14px; border-radius:30px; font-size:12px; font-weight:700;
+    display:flex; align-items:center; gap:7px; color:var(--blue-ink);
+    box-shadow:0 10px 22px rgba(11,99,199,0.14);
+    white-space:nowrap;
+  }
+  .badge-float .dot{ width:7px;height:7px;border-radius:50%; background:var(--blue); box-shadow:0 0 8px var(--blue); }
+
+  @media (max-width:880px){ .trust-panel{ grid-template-columns:1fr; padding:28px 22px; row-gap:56px; } .globe-pop{ top:-30px; margin-bottom:-18px; width:170px; } }
+
+  /* ---------- About ---------- */
+  .about{ padding:70px 0 80px; }
+  .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .about-photo-wrap{ position:relative; }
+  .about-photo{ height:430px; }
+  .years-badge{
+    position:absolute; bottom:-30px; right:-30px;
+    background:#fff;
+    border:1px solid rgba(11,99,199,0.14);
+    border-radius:18px; padding:26px 30px; text-align:left;
+    box-shadow:0 25px 50px rgba(11,99,199,0.2);
+  }
+  .years-badge .num{ font-size:38px; font-family:'Fraunces',serif; color:var(--blue-deep); }
+  .years-badge .txt{ font-size:12.5px; color:var(--slate); margin-top:4px; }
+  .years-badge .rule{ width:34px; height:2px; background:var(--blue); margin-top:12px; }
+  .about-copy .eyebrow{ font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--blue-deep); font-weight:700; margin-bottom:16px; }
+  .about-copy h2{ font-size:42px; color:var(--blue-ink); line-height:1.16; margin-bottom:20px; }
+  .about-copy p{ color:var(--slate); font-size:15px; line-height:1.8; margin-bottom:30px; max-width:460px; }
+  .btn-solid{
+    display:inline-flex; align-items:center; gap:10px;
+    background:linear-gradient(135deg, var(--cyan), var(--blue));
+    color:#fff; font-weight:700; font-size:14.5px;
+    padding:15px 30px; border-radius:40px;
+    box-shadow:0 14px 28px rgba(46,139,255,0.35);
+  }
+  @media (max-width:880px){ .about-grid{ grid-template-columns:1fr; gap:60px; } .about-photo{ height:340px; } }
+
+  /* ---------- Solutions (best seller) ---------- */
+  .solutions{ padding:30px 0 80px; text-align:center; }
+  .sec-eyebrow{ font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--blue-deep); font-weight:700; margin-bottom:16px; }
+  .sec-title{ font-size:42px; color:var(--blue-ink); margin-bottom:16px; }
+  .sec-sub{ color:var(--slate); font-size:15px; max-width:480px; margin:0 auto 40px; line-height:1.7; }
+
+  .sol-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:26px; text-align:left; }
+  .sol-card{
+    position:relative; border-radius:22px; overflow:hidden;
+    height:400px;
+    box-shadow:0 20px 45px -18px rgba(11,99,199,0.3);
+  }
+  .sol-card .photo-slot{ position:absolute; inset:0; border-radius:22px; }
+  .sol-card .top-row{ position:absolute; top:16px; left:16px; right:16px; display:flex; justify-content:space-between; align-items:center; z-index:3; }
+  .sol-card .rate-pill{ background:rgba(255,255,255,0.92); padding:7px 13px; border-radius:20px; font-size:12px; font-weight:700; color:var(--blue-deep); backdrop-filter:blur(6px); }
+  .sol-card .plus{
+    width:34px;height:34px;border-radius:50%; background:rgba(255,255,255,0.92);
+    display:flex;align-items:center;justify-content:center; color:var(--blue-ink); font-size:16px; backdrop-filter:blur(6px);
+  }
+  .sol-card .caption{
+    position:absolute; left:16px; right:16px; bottom:16px; z-index:3;
+    background:linear-gradient(120deg, rgba(46,139,255,0.75), rgba(11,99,199,0.7));
+    backdrop-filter:blur(10px);
+    border-radius:16px; padding:18px 20px;
+    border:1px solid rgba(255,255,255,0.35);
+  }
+  .sol-card .caption h3{ color:#fff; font-size:18px; margin-bottom:6px; }
+  .sol-card .caption p{ color:#EAF6FF; font-size:12.5px; line-height:1.5; }
+  .sol-card.mid{ transform:translateY(-24px); }
+  @media (max-width:900px){ .sol-grid{ grid-template-columns:1fr; } .sol-card.mid{ transform:none; } }
+
+  /* ---------- Logo strip ---------- */
+  .strip{
+    background:linear-gradient(90deg, var(--cyan), var(--blue));
+    padding:26px 0;
+  }
+  .strip .wrap{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+  .strip .item{ display:flex; align-items:center; gap:9px; font-weight:800; font-size:16px; color:#fff; opacity:0.95; }
+
+  /* ---------- Services ---------- */
+  .services{ padding:80px 0; text-align:center; }
+  .serv-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; text-align:left; margin-top:20px; }
+  .serv-card{
+    background:#fff;
+    border:1px solid rgba(11,99,199,0.1);
+    border-radius:20px; padding:34px 26px;
+    transition:.3s;
+    box-shadow:0 16px 40px -22px rgba(11,99,199,0.35);
+  }
+  .serv-card:hover{ background:var(--card-tint); transform:translateY(-6px); border-color:rgba(46,139,255,0.3); }
+  .serv-card:first-child{ background:linear-gradient(160deg,#EAF6FF,#D8EEFF); border-color:rgba(46,139,255,0.25); }
+  .serv-icon{
+    width:56px;height:56px;border-radius:16px;
+    background:rgba(46,139,255,0.1);
+    display:flex;align-items:center;justify-content:center; margin-bottom:22px;
+    color:var(--blue-deep);
+  }
+  .serv-card h3{ color:var(--blue-ink); font-size:18px; margin-bottom:10px; }
+  .serv-card p{ color:var(--slate); font-size:13.5px; line-height:1.6; margin-bottom:22px; }
+  .serv-card .more{ font-size:13px; font-weight:700; color:var(--blue-deep); display:flex; align-items:center; gap:6px; }
+  @media (max-width:900px){ .serv-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .serv-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Stats ---------- */
+  .stats{ padding:0 0 90px; }
+  .stats-inner{
+    display:grid; grid-template-columns:1.1fr repeat(4,1fr);
+    gap:30px; align-items:center;
+    background:linear-gradient(120deg,#FFFFFF,#EAF6FF);
+    border-radius:26px; padding:52px 50px;
+    border:1px solid rgba(11,99,199,0.12);
+    box-shadow:0 25px 60px -25px rgba(11,99,199,0.35);
+  }
+  .stats-inner h2{ font-size:32px; color:var(--blue-ink); line-height:1.2; }
+  .stat-item .num{ font-size:36px; color:var(--blue-deep); font-family:'Fraunces',serif; }
+  .stat-item .lbl{ font-size:12.5px; color:var(--slate); margin-top:6px; }
+  @media (max-width:960px){ .stats-inner{ grid-template-columns:1fr 1fr; } }
+
+  /* ---------- Footer ---------- */
+  footer{ padding:60px 0 40px; text-align:center; border-top:1px solid rgba(11,99,199,0.1); }
+  footer p{ color:var(--slate-soft); font-size:13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="logo">
+      <span class="bolt">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#fff"/></svg>
+      </span>
+      Voltra
+    </div>
+    <nav class="navlinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#layanan">Services</a>
+      <a href="#solusi">Solutions</a>
+      <a href="#kontak">Contact</a>
+    </nav>
+    <a href="#" class="btn-signup">Get Started</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <svg class="hero-grid-bg" viewBox="0 0 1200 840" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#2E8BFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#2E8BFF" stop-opacity="0.55"/>
+        <stop offset="100%" stop-color="#35C2F0" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path d="M-100 620 C 200 560, 300 700, 560 640 S 900 520, 1300 600" stroke="url(#flowLine)" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M-100 180 C 250 120, 400 260, 650 200 S 1000 90, 1300 160" stroke="url(#flowLine)" stroke-width="1.5" fill="none" opacity="0.5"/>
+  </svg>
+  <div class="node" style="top:190px; left:14%;"></div>
+  <div class="node" style="top:260px; left:80%; animation-delay:.6s;"></div>
+  <div class="node" style="top:600px; left:22%; animation-delay:1.2s;"></div>
+  <div class="node" style="top:560px; left:75%; animation-delay:.3s;"></div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-content">
+      <h1>Clean Energy<br>For A <em>Better Earth</em></h1>
+      <p class="sub">Voltra helps homes and businesses switch to solar and wind power — clean, affordable, and ready to power the next generation.</p>
+      <div class="hero-cta">
+        <a href="#" class="btn-outline">
+          <span class="play-circle">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#0B1E33"><path d="M8 5v14l11-7L8 5Z"/></svg>
+          </span>
+          Watch Video
+        </a>
+        <div class="call-block">
+          <span class="call-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c1 .3 2 .5 3 .7a2 2 0 0 1 1.7 2Z"/></svg>
+          </span>
+          <div>
+            <div class="label">Call Us:</div>
+            <div class="num">+62 21 5000 7890</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST PANEL -->
+<div class="wrap" style="margin-top:-60px; position:relative; z-index:10;">
+  <div class="trust-panel">
+    <div class="trust-left">
+      <div class="stars">
+        <svg width="100" height="16" viewBox="0 0 100 16"><g fill="#2E8BFF"><path d="M8 0l2.4 5 5.6.8-4 4 1 5.6L8 12.8 3 15.4l1-5.6-4-4L5.6 5z"/><path d="M28 0l2.4 5 5.6.8-4 4 1 5.6-5-3.4-5 3.4 1-5.6-4-4 5.6-.8z"/><path d="M48 0l2.4 5 5.6.8-4 4 1 5.6-5-3.4-5 3.4 1-5.6-4-4 5.6-.8z"/><path d="M68 0l2.4 5 5.6.8-4 4 1 5.6-5-3.4-5 3.4 1-5.6-4-4 5.6-.8z"/><path d="M88 0l2.4 5 5.6.8-4 4 1 5.6-5-3.4-5 3.4 1-5.6-4-4 5.6-.8z"/></g></svg>
+        <span class="pill">(5/5)</span>
+      </div>
+      <p>"Ever since we installed solar panels from Voltra, our electricity bill dropped dramatically and the installation was so clean, finished in just two days."</p>
+      <div class="client">
+        <div class="photo-slot avatar" style="width:52px;height:52px;">
+          <img class="ph-photo" src="images/3.jpg" alt="Client photo">
+        </div>
+        <div>
+          <div class="name">Estelle Darcy</div>
+          <div class="role">Our Client</div>
+        </div>
+      </div>
+    </div>
+    <div class="trust-right">
+      <img class="globe-pop" src="images/2.png" alt="Green Earth globe">
+      <div class="badge-row">
+        <span class="badge-float"><span class="dot"></span>Easy Payment</span>
+        <span class="badge-float"><span class="dot"></span>Quality Guaranteed</span>
+        <span class="badge-float"><span class="dot"></span>24/7 Service</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo-wrap">
+      <div class="about-photo photo-slot">
+        <img class="ph-photo" src="images/4.jpg" alt="Team / field photo">
+      </div>
+      <div class="years-badge">
+        <div class="num">15+</div>
+        <div class="txt">Years of Experience</div>
+        <div class="rule"></div>
+      </div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">About Voltra</div>
+      <h2>Power That Sustains The Earth</h2>
+      <p>We design, install, and maintain renewable energy systems for homes and industry — turning sun and wind into reliable power every day, with zero emissions.</p>
+      <a href="#" class="btn-solid">Learn More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions" id="solusi">
+  <div class="wrap">
+    <div class="sec-eyebrow">Our Solutions</div>
+    <h2 class="sec-title">Featured Energy Solutions</h2>
+    <p class="sec-sub">Three main paths to energy independence — choose the one that best fits your home or business needs.</p>
+
+    <div class="sol-grid">
+      <div class="sol-card">
+        <div class="photo-slot">
+          <img class="ph-photo" src="images/5.jpg" alt="Solar panel photo">
+        </div>
+        <div class="top-row"><span class="rate-pill">★★★★★ (5/5)</span><span class="plus">+</span></div>
+        <div class="caption"><h3>Rooftop Solar Panels</h3><p>High-efficiency photovoltaic systems for households.</p></div>
+      </div>
+
+      <div class="sol-card mid">
+        <div class="photo-slot">
+          <img class="ph-photo" src="images/6.jpg" alt="Wind turbine photo">
+        </div>
+        <div class="top-row"><span class="rate-pill">★★★★★ (5/5)</span><span class="plus">+</span></div>
+        <div class="caption"><h3>Mini Wind Turbine</h3><p>Ideal for open areas with steady wind all year round.</p></div>
+      </div>
+
+      <div class="sol-card">
+        <div class="photo-slot">
+          <img class="ph-photo" src="images/7.jpg" alt="Battery photo">
+        </div>
+        <div class="top-row"><span class="rate-pill">★★★★★ (5/5)</span><span class="plus">+</span></div>
+        <div class="caption"><h3>Energy Storage Battery</h3><p>Store surplus power for use at night.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="item">⚡ EcoVolt</div>
+    <div class="item">☀ SunGrid</div>
+    <div class="item">🌬 AeroWatt</div>
+    <div class="item">🔋 CellCore</div>
+    <div class="item">🌍 TerraPower</div>
+    <div class="item">💧 HydroLine</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="layanan">
+  <div class="wrap">
+    <div class="sec-eyebrow">Our Services</div>
+    <h2 class="sec-title">Services We Provide</h2>
+    <p class="sec-sub">From site survey to long-term maintenance, our team supports every step of your energy transition.</p>
+
+    <div class="serv-grid">
+      <div class="serv-card">
+        <div class="serv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></div>
+        <h3>Solar Installation</h3>
+        <p>Rooftop and ground-mount solar panel installation with up to 25 years of warranty.</p>
+        <div class="more">Learn more <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B63C7" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9a3 3 0 1 0-3-3"/><path d="M3 14h13a3 3 0 1 1-3 3"/><path d="M3 20h7"/></svg></div>
+        <h3>Wind Energy</h3>
+        <p>Small to medium-scale wind turbines for open areas.</p>
+        <div class="more">Learn more <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B63C7" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 2V0M14 2V0"/><path d="M9 16h6"/></svg></div>
+        <h3>Battery Storage</h3>
+        <p>Home and industrial battery solutions for reliable backup power.</p>
+        <div class="more">Learn more <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B63C7" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+      <div class="serv-card">
+        <div class="serv-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+        <h3>Energy Consulting</h3>
+        <p>Power needs audit and the most efficient system design.</p>
+        <div class="more">Learn more <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#0B63C7" stroke-width="3"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap stats-inner">
+    <h2>Our Best Achievements<br>For The Planet</h2>
+    <div class="stat-item"><div class="num">500k+</div><div class="lbl">Tons of CO₂ Avoided</div></div>
+    <div class="stat-item"><div class="num">98%</div><div class="lbl">Client Satisfaction</div></div>
+    <div class="stat-item"><div class="num">1.200+</div><div class="lbl">Installations Completed</div></div>
+    <div class="stat-item"><div class="num">20+</div><div class="lbl">Expert Technicians</div></div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="wrap">
+    <div class="logo" style="justify-content:center; margin-bottom:14px;">
+      <span class="bolt"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#fff"/></svg></span>
+      Voltra
+    </div>
+    <p>© 2026 Voltra Clean Energy. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
